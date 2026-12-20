@@ -9,9 +9,10 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- Clientes com e-mail e hashes seguros (senha padrão de teste para todos: "senha123")
 INSERT INTO clientes (id, nome, email, senha_hash, score_credito, cidade_base) VALUES
-    (1, 'Rodrigo Silva', 'rodrigo@ghbank.com.br', '$2b$12$Z0H7kM9Y1pEshlXz1mYJDeH6lby3bZ1D1jT.S7g3XQ3q4zfeP2Fw.', 850, 'São Paulo'),
-    (2, 'Alessandra Helena', 'alessandra@ghbank.com.br', '$2b$12$Z0H7kM9Y1pEshlXz1mYJDeH6lby3bZ1D1jT.S7g3XQ3q4zfeP2Fw.', 720, 'Campinas'),
-    (3, 'Marcos Antunes', 'marcos@ghbank.com.br', '$2b$12$Z0H7kM9Y1pEshlXz1mYJDeH6lby3bZ1D1jT.S7g3XQ3q4zfeP2Fw.', 610, 'Belo Horizonte');
+    (1, 'Rodrigo Silva', 'rodrigo@ghbank.com.br', '$2b$12$qGV/TWB0Hlsknj2QJK5pD.YllB8mwMyek2x2yqNjZBx4z5W6yrjfC', 850, 'São Paulo'),
+    (2, 'Alessandra Helena', 'alessandra@ghbank.com.br', '$2b$12$qGV/TWB0Hlsknj2QJK5pD.YllB8mwMyek2x2yqNjZBx4z5W6yrjfC', 720, 'Campinas'),
+    (3, 'Marcos Antunes', 'marcos@ghbank.com.br', '$2b$12$qGV/TWB0Hlsknj2QJK5pD.YllB8mwMyek2x2yqNjZBx4z5W6yrjfC', 610, 'Belo Horizonte'),
+    (4, 'Gustavo', 'gustavo@ghbank.com.br', '$2b$12$qGV/TWB0Hlsknj2QJK5pD.YllB8mwMyek2x2yqNjZBx4z5W6yrjfC', 650, 'Brasília');
 
 INSERT INTO lista_negra_contas (conta_destino, motivo) VALUES
     ('conta-fraude-999', 'Conta denunciada por golpe do Pix falso'),

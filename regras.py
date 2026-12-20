@@ -31,7 +31,7 @@ def regra_localizacao(conn, tx):
     with conn.cursor() as cursor:
         cursor.execute("SELECT cidade_base FROM clientes WHERE id = %s", (tx["cliente_id"],))
         cliente = cursor.fetchone()
-    if cliente and tx["cidade"] != cliente["cidade_base"]:
+    if cliente and tx["cidade"].strip().casefold() != str(cliente["cidade_base"]).strip().casefold():
         return [(
             "localizacao_divergente",
             40,

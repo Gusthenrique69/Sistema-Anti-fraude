@@ -1,5 +1,6 @@
-PyMySQL==1.1.1
+PyMySQL[rsa]==1.1.1
 python-dotenv==1.0.1
 bcrypt==4.1.2
 fastapi==0.110.0
 uvicorn==0.28.0
+pytest==8.3.5

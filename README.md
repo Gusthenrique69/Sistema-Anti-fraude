@@ -1,6 +1,15 @@
 # Antifraude — Python + MySQL
 # Sistema Antifraude em Tempo Real — Score de Risco de Transação
 
+## Acesso rapido no Windows
+
+Com o ambiente `.venv` e as dependencias instaladas, abra `iniciar.bat` para
+iniciar a API e abrir o painel em `http://127.0.0.1:8001/`. O botao **Sair**
+retorna a interface para a tela de login.
+
+Conta de demonstracao adicional: `gustavo@ghbank.com.br` / `senha123`
+(disponivel apos carregar o `seed.sql`).
+
 ## 1. Instalar dependência
 ```bash
 pip install pymysql
@@ -80,6 +89,8 @@ Copie `.env.example` para `.env` e preencha `DB_PASSWORD` (e `DB_USER`, se não 
 python antifraude/antifraude.py
 python simulacao.py   # demonstração com os 3 cenários
 python app.py         # menu interativo
+python -m uvicorn api:app --reload  # API REST
+python -m uvicorn web:app --reload --port 8080  # painel legado
 ```
 Rode de dentro da pasta `antifraude` (é assim que os imports se encontram).
 

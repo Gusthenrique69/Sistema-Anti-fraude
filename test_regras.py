@@ -14,6 +14,12 @@ class MockCursor:
     def fetchone(self):
         return self.retorno
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        return False
+
 
 class MockConnection:
     def __init__(self, retorno_query=None):

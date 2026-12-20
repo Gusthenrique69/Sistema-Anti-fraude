@@ -1,7 +1,8 @@
 import os
 import pathlib
+import bcrypt
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
 from pydantic import BaseModel
 import pymysql
 
@@ -11,7 +12,7 @@ from motor import processar_transferencia, listar_transferencias, listar_cliente
 app = FastAPI(title="GH Bank - Painel Administrativo")
 
 PASTA_ATUAL = pathlib.Path(__file__).parent
-PASTA_TEMPLATES = PASTA_ATUAL / "templates"
+PASTA_TEMPLATES = PASTA_ATUAL
 
 criar_estrutura()
 
@@ -31,26 +32,35 @@ def ler_index():
     html_path = PASTA_TEMPLATES / "index.html"
     return html_path.read_text(encoding="utf-8")
 
+@app.get("/style.css")
+def ler_css():
+    return FileResponse(PASTA_TEMPLATES / "style.css", media_type="text/css")
+
+@app.get("/app.js")
+def ler_js():
+    return FileResponse(PASTA_TEMPLATES / "app.js", media_type="application/javascript")
+
 # Endpoint simples para simular o Login/Cadastro no banco
 @app.post("/api/auth/login")
 def api_login(user: UserLogin):
     conn = conectar()
     try:
         with conn.cursor() as cursor:
-            # Verifica se o usuário existe
-            cursor.execute("SELECT id, nome FROM clientes WHERE email = %s", (user.email,))
+            cursor.execute(
+                "SELECT id, nome, senha_hash FROM clientes WHERE email = %s",
+                (user.email.strip().lower(),),
+            )
             cliente = cursor.fetchone()
-            if not cliente:
-                # Se não existir, simula um cadastro em tempo real para fins de teste no banco
-                cursor.execute(
-                    "INSERT INTO clientes (nome, email, senha_hash, cidade_base) VALUES (%s, %s, %s, %s)",
-                    (user.email.split('@')[0].capitalize(), user.email, user.senha, "São Paulo")
-                )
-                conn.commit()
-                cursor.execute("SELECT id, nome FROM clientes WHERE email = %s", (user.email,))
-                cliente = cursor.fetchone()
-            
-            return {"sucesso": True, "cliente_id": cliente["id"], "nome": cliente["nome"]}
+        if not cliente:
+            raise HTTPException(status_code=401, detail="E-mail corporativo ou senha incorretos.")
+        try:
+            hash_senha = cliente["senha_hash"].encode("utf-8") if isinstance(cliente["senha_hash"], str) else cliente["senha_hash"]
+            senha_valida = bcrypt.checkpw(user.senha.encode("utf-8"), hash_senha)
+        except (TypeError, ValueError):
+            senha_valida = False
+        if not senha_valida:
+            raise HTTPException(status_code=401, detail="E-mail corporativo ou senha incorretos.")
+        return {"sucesso": True, "cliente_id": cliente["id"], "nome": cliente["nome"]}
     finally:
         conn.close()
 

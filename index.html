@@ -67,7 +67,10 @@
         <header class="barra-topo">
             <h1>GH BANK 🛡️</h1>
             <span class="tag-subtitulo">Monitor de Fraudes & Motor de Análise em Tempo Real</span>
-            <span id="operador-nome" class="operador-status">Operador Conectado</span>
+            <div class="acoes-topo">
+                <span id="operador-nome" class="operador-status">Operador Conectado</span>
+                <button id="btn-sair" type="button" class="btn-secundario btn-sair">Sair</button>
+            </div>
         </header>
 
         <div class="grade-dashboard">
@@ -78,7 +81,7 @@
                 <form id="form-solicitar-transferencia">
                     <div class="campo-grupo">
                         <label for="cliente_id">Conta de Origem (ID Cliente)</label>
-                        <input type="number" id="cliente_id" required placeholder="Ex: 1">
+                        <input type="number" id="cliente_id" min="1" required placeholder="Preenchido ao entrar">
                     </div>
                     <div class="campo-grupo">
                         <label for="valor_reais">Montante (R$)</label>
@@ -97,6 +100,7 @@
                         <input type="text" id="conta_destino" required placeholder="Ex: mercearia-esquina">
                     </div>
                     <button type="submit" class="btn-principal">Submeter ao Motor Risco</button>
+                    <div id="mensagem-transferencia-erro" class="msg-erro" role="alert" aria-live="polite"></div>
                 </form>
             </section>
 
@@ -140,26 +144,5 @@
     </div>
 
     <script src="app.js"></script>
-    <script>
-        // Pequena adaptação local nas funções utilitárias que o app.js chama
-        function exibirMensagemErro(msg) {
-            const erroDiv = document.getElementById('mensagem-login-erro');
-            if(erroDiv) erroDiv.innerText = msg;
-            console.error(msg);
-        }
-        function exibirMensagemSucesso(msg) {
-            document.getElementById('painel-login').style.display = 'none';
-            document.getElementById('painel-principal').style.display = 'block';
-        }
-    </script>
 </body>
-    function exibirMensagemSucesso(msg) {
-    document.getElementById('painel-autenticacao').style.display = 'none';
-    document.getElementById('painel-principal').style.display = 'block';
-    }
 </html>
-
-function exibirMensagemSucesso(msg) {
-    document.getElementById('painel-autenticacao').style.display = 'none';
-    document.getElementById('painel-principal').style.display = 'block';
-}
